@@ -193,6 +193,7 @@ $form-control-tokens: (
 );
 
 $check-tokens: (
+  --check-border-radius: var(--radius-md),
   --check-border-color: v.color("line-strong"),
   --check-bg: v.color("surface"),
 );
@@ -221,7 +222,6 @@ $form-label-tokens: (
 );
 
 $form-text-tokens: (
-  --form-text-margin-top: v.space(2),
   --form-text-font-size: var(--text-sm),
   --form-text-color: v.color("ink-muted"),
 );
@@ -235,6 +235,7 @@ $card-tokens: (
   --card-cap-bg: transparent,
   --card-bg: v.color("surface"),
   --card-body-gap: v.space(6),
+  --card-subtitle-color: v.color("ink-muted"),
 );
 
 $badge-tokens: (
@@ -251,7 +252,8 @@ $alert-tokens: (
   --alert-bg: v.color("surface-sunken"),
   --alert-padding-x: v.space(4),
   --alert-padding-y: v.space(4),
-  --alert-border-color: transparent,
+  // No border, theme alerts too (Bootstrap colors it with --theme-border).
+  --alert-border-width: 0px,
   --alert-border-radius: var(--radius-xl),
 );
 

@@ -54,11 +54,8 @@
     }
   }
 
-  // Field label: 14 px, weight 600 (Bootstrap leaves it to tokens it never sets).
+  // Field label: 14 px, weight 600 via $form-label-tokens; line height here.
   .form-label {
-    color: color("ink");
-    font-size: var(--text-sm);
-    font-weight: var(--font-weight-semibold);
     line-height: var(--text-sm--line-height);
   }
 

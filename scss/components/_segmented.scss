@@ -83,6 +83,16 @@
     box-shadow: var(--shadow-xs);
   }
 
+  /* Forced colors (Windows high contrast): the active segment as a selection. */
+  @media (forced-colors: active) {
+    .bz-segmented__item:has(> input:checked),
+    .bz-segmented__item[aria-current]:not([aria-current="false"]) {
+      forced-color-adjust: none;
+      background-color: Highlight;
+      color: HighlightText;
+    }
+  }
+
   .bz-segmented__item:has(> input:focus-visible),
   .bz-segmented__item:focus-visible {
     outline: var(--focus-ring-width) solid var(--color-focus-ring);

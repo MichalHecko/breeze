@@ -190,6 +190,15 @@
     box-shadow: var(--shadow-xs);
   }
 
+  /* Forced colors (Windows high contrast): the current item as a selection. */
+  @media (forced-colors: active) {
+    .bz-side-nav__item[aria-current]:not([aria-current="false"]) {
+      forced-color-adjust: none;
+      background-color: Highlight;
+      color: HighlightText;
+    }
+  }
+
   .bz-side-nav__item > svg {
     flex-shrink: 0;
     width: 1.25rem;

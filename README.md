@@ -5,8 +5,8 @@ JavaScript come from Bootstrap; the look comes from Breeze. The output is one
 prebuilt file like `bootstrap.css`, plus the Sass source for projects with
 their own build.
 
-> **Built on an alpha.** Bootstrap 6 is currently at 6.0.0-alpha.1
-> (October 2026). Its authors warn that things can still change
+> **Built on an alpha.** Bootstrap 6 is currently at 6.0.0-alpha.2
+> (November 2026). Its authors warn that things can still change
 > significantly before the beta. Breeze is therefore versioned
 > `1.0.0-alpha.N` and Bootstrap is pinned to an exact version. For
 > production, use Breeze for Tailwind until Bootstrap 6 reaches at least a beta.
@@ -22,7 +22,7 @@ their own build.
 | `dist/breeze.min.css` | All of Bootstrap 6 with the Breeze theme and additions. Don’t load Bootstrap itself as well. |
 | `dist/breeze.css` | The same, unminified, for reading and debugging. |
 
-About 400 kB, about 55 kB gzipped – 4 kB more than Bootstrap 6 on its own.
+About 450 kB, about 60 kB gzipped – 4 kB more than Bootstrap 6 on its own.
 
 ## Usage A – prebuilt CSS (e.g. Spring Boot + Thymeleaf)
 
@@ -95,7 +95,7 @@ Things to know:
 ## Usage B – Sass in a project with a build
 
 ```bash
-npm install git+https://git.example.com/frontend/breeze-bootstrap.git#v1.0.0-alpha.4
+npm install git+https://git.example.com/frontend/breeze-bootstrap.git#v1.0.0-alpha.5
 npm install --save-dev sass postcss postcss-prefix-custom-properties
 ```
 
@@ -153,7 +153,7 @@ Breeze for Tailwind.
 
 ## Browser support
 
-Same as Bootstrap 6: Chrome and Edge 130+, Firefox 132+, Safari 18+.
+Same as Bootstrap 6: Chrome and Edge 138+, Firefox 147+, Safari 26+ (iOS 26+).
 
 ## Architecture
 

@@ -22,7 +22,6 @@
 
   .card-subtitle {
     margin-top: calc(var(--card-body-gap) * -1 + #{space(1)});
-    color: color("ink-muted");
     font-size: var(--text-sm);
     line-height: var(--text-sm--line-height);
   }
@@ -68,9 +67,8 @@
     color: var(--theme-fg);
   }
 
-  // Alert: no border, sm text, base heading.
+  // Alert: no border (--alert-border-width), sm text, base heading.
   .alert {
-    border-color: transparent;
     font-size: var(--text-sm);
     line-height: var(--text-sm--line-height);
   }
@@ -145,5 +143,12 @@
     background-color: color("surface");
     color: color("ink");
     box-shadow: var(--shadow-xs);
+
+    // Forced colors (Windows high contrast): the active item as a selection.
+    @media (forced-colors: active) {
+      forced-color-adjust: none;
+      background-color: Highlight;
+      color: HighlightText;
+    }
   }
 }

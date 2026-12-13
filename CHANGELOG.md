@@ -4,6 +4,42 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 versions follow semver. While Bootstrap 6 is in alpha, Breeze carries an
 `-alpha.N` suffix.
 
+## [1.0.0-alpha.5] – 2026-12-13
+
+Built on Bootstrap 6.0.0-alpha.2 (was 6.0.0-alpha.1). Breeze for Bootstrap now
+uses the tokens alpha.2 started to read instead of its own overrides.
+
+### Added
+- Forced colors mode (Windows high contrast): the active `bz-segmented` segment, the current
+  `bz-side-nav` item and the active `nav-pills` item are shown as a selection
+  (`Highlight` / `HighlightText`), since the background and shadow that mark them are removed
+  there. Bootstrap’s own components got the same treatment in alpha.2.
+
+### Changed
+- Bootstrap pinned to `6.0.0-alpha.2`.
+- Checkbox corners are `--bs-radius-md` (6 px) as in the design system, via
+  `--bs-check-border-radius`, which Bootstrap now reads (it was a fixed 33 %).
+- Alerts have no border via `--bs-alert-border-width: 0px` (new in alpha.2) instead of a
+  transparent 1 px border, so they are 2 px lower.
+- Field labels get their size, weight and color from `$form-label-tokens`, which Bootstrap now
+  emits; Breeze for Bootstrap only adds the line height.
+- The card subtitle color is `--bs-card-subtitle-color` (new in alpha.2) instead of an override.
+- Browser support follows Bootstrap 6.0.0-alpha.2: Chrome and Edge 138+, Firefox 147+, Safari and iOS 26+.
+
+### Removed
+- `--bs-form-text-margin-top`: Bootstrap removed it and nothing read it.
+
+### Bootstrap 6.0.0-alpha.2 changes visible in Breeze for Bootstrap
+- The grid uses native `gap` instead of negative row margins and column padding
+  (breaking in Bootstrap: `.row` no longer reaches into the container padding, columns have
+  no padding of their own).
+- The page no longer reserves a scrollbar gutter (`scrollbar-gutter: stable` removed from `:root`);
+  Bootstrap compensates in JavaScript when a dialog or drawer locks scrolling.
+- The chip input was merged into the editable combobox (`.chip-input` → `.combobox-control`).
+- The checked switch thumb uses `--bs-switch-checked-indicator-bg` and is vertically centered;
+  indeterminate checkboxes use their own `--bs-check-indeterminate-*` tokens.
+- New `.font-tabular-nums` utility; `code`, `kbd`, `samp` are `.875em`.
+
 ## [1.0.0-alpha.4] – 2026-11-13
 
 The Breeze design system now uses Bootstrap 6 as its general base (update of 13 Nov 2026).
