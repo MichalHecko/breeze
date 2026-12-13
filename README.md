@@ -11,9 +11,8 @@ their own build.
 > `1.0.0-alpha.N` and Bootstrap is pinned to an exact version. For
 > production, use Breeze for Tailwind until Bootstrap 6 reaches at least a beta.
 
-- All components, examples and their HTML: open `docs/index.html`
-- Tokens (colors, fonts, spacing) and the mapping to Bootstrap: `docs/design-tokens.md`
-- Design source of truth: `docs/breeze/` (the original Breeze design system, in Slovak)
+- Tokens (colors, type, sizes): `docs/design-tokens.md`
+- Classes: the table below; HTML examples are in the header of each file in `scss/components/`
 
 ## Prebuilt files
 
@@ -71,8 +70,8 @@ Things to know:
   `aria-invalid` it shows `.invalid-feedback` without JavaScript.
 - **Utilities, grid and spacing are Bootstrap’s** (`container`, `row`,
   `md:col-6`, `d-flex`, `gap-7` …) – the Breeze design system uses Bootstrap 6 as its
-  base. Its guides (`docs/breeze/`) use Tailwind classes; Tailwind `gap-6` (24 px) is `gap-7` here,
-  `gap-4` (16 px) is `gap-5` – see the table in `docs/design-tokens.md`.
+  base. Its guides use Tailwind classes; Tailwind `gap-6` (24 px) is `gap-7` here,
+  `gap-4` (16 px) is `gap-5`.
 - **Your own styles win without `!important`.** Both Bootstrap and Breeze
   live in CSS layers. Tokens have the `--bs-` prefix:
 
@@ -172,7 +171,7 @@ breeze-bootstrap/
 │   ├── components/                 # Bootstrap adjustments + Breeze components
 │   └── breeze.scss                 # entry: abstracts → Bootstrap with (…) → base → components
 ├── dist/                           # built CSS – committed to git
-├── docs/                           # examples, tokens, copy of the design system
+├── docs/                           # design-tokens.md
 ├── build.mjs                       # Sass → PostCSS (--bs- prefix)
 ├── CHANGELOG.md
 ├── CLAUDE.md                       # instructions for Claude Code
@@ -193,11 +192,9 @@ npm run build    # dist/breeze.css and dist/breeze.min.css
 npm run watch    # rebuilds on every change in scss/
 ```
 
-Then open `docs/index.html`.
-
 **New Bootstrap version:** change the exact version in `package.json`, run
-`npm install` and `npm run build`, and go through `docs/index.html` in the
-light and dark theme. Alphas can change token names and markup (for example,
+`npm install` and `npm run build`, and check your
+application in the light and dark theme. Alphas can change token names and markup (for example,
 the switch is a `div.switch` wrapper around the input).
 
 **Releasing:** version in `package.json` and in the header of
